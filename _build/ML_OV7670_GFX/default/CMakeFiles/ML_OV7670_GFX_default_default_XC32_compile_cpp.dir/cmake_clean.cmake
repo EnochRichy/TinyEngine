@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/ML_OV7670_GFX_default_default_XC32_compile_cpp.dir/D_/TinyEngine/PersonDetection/My_MCC_Config/src/app_ml.cpp.obj"
-  "CMakeFiles/ML_OV7670_GFX_default_default_XC32_compile_cpp.dir/D_/TinyEngine/PersonDetection/My_MCC_Config/src/app_ml.cpp.obj.d"
+  "CMakeFiles/ML_OV7670_GFX_default_default_XC32_compile_cpp.dir/D_/TinyEngine/PersonDetection/PersonDetection/My_MCC_Config/src/app_ml.cpp.obj"
+  "CMakeFiles/ML_OV7670_GFX_default_default_XC32_compile_cpp.dir/D_/TinyEngine/PersonDetection/PersonDetection/My_MCC_Config/src/app_ml.cpp.obj.d"
   "CMakeFiles/ML_OV7670_GFX_default_default_XC32_compile_cpp.dir/D_/TinyEngine/PersonPresence/My_MCC_Config/src/app_ml.cpp.obj"
   "CMakeFiles/ML_OV7670_GFX_default_default_XC32_compile_cpp.dir/D_/TinyEngine/PersonPresence/My_MCC_Config/src/app_ml.cpp.obj.d"
   "CMakeFiles/ML_OV7670_GFX_default_default_XC32_compile_cpp.dir/D_/TinyEngine/tinysrc/TinyEngine/third_party/CMSIS/CMSIS/DSP/SDFTools/examples/example1/generated/scheduler.cpp.obj"

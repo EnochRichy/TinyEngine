@@ -1,8 +1,7 @@
 file(REMOVE_RECURSE
-  "D:/TinyEngine/out/ML_OV7670_GFX"
-  "default.elf"
-  "default.elf.manifest"
-  "default.pdb"
+  "D:/TinyEngine/out/ML_OV7670_GFX/default.elf"
+  "D:/TinyEngine/out/ML_OV7670_GFX/default.elf.manifest"
+  "D:/TinyEngine/out/ML_OV7670_GFX/default.pdb"
 )
 
 # Per-language clean rules from dependency scanning.
