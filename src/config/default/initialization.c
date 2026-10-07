@@ -46,6 +46,7 @@
 #include "configuration.h"
 #include "definitions.h"
 #include "device.h"
+#include "app.h"
 
 
 // ****************************************************************************
@@ -97,6 +98,7 @@ SYSTEM_OBJECTS sysObj;
 // Section: Library/Stack Initialization Data
 // *****************************************************************************
 // *****************************************************************************
+#if USB_STREAM_ENABLED
 /******************************************************
  * USB Driver Initialization
  ******************************************************/
@@ -168,7 +170,7 @@ const DRV_USBFSV1_INIT drvUSBInit =
     .vbusComparator = DRV_USBFSV1_VBUS_Comparator
 
 };
-
+#endif /* USB_STREAM_ENABLED */
 
 
 
@@ -261,12 +263,14 @@ void SYS_Initialize ( void* data )
 
 
 
+#if USB_STREAM_ENABLED
     /* Initialize the USB device layer */
     sysObj.usbDevObject0 = USB_DEVICE_Initialize (USB_DEVICE_INDEX_0 , ( SYS_MODULE_INIT* ) & usbDevInitData);
 
 
-    /* Initialize USB Driver */ 
+    /* Initialize USB Driver */
     sysObj.drvUSBFSV1Object = DRV_USBFSV1_Initialize(DRV_USBFSV1_INDEX_0, (SYS_MODULE_INIT *) &drvUSBInit);
+#endif
 
 
     /* MISRAC 2012 deviation block end */

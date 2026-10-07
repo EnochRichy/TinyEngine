@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-#define MODEL_IN_H  64
-#define MODEL_IN_W  64
+#define MODEL_IN_H  80
+#define MODEL_IN_W  80
 #define MODEL_IN_C  3
 #define MODEL_IN_BYTES (MODEL_IN_H * MODEL_IN_W * MODEL_IN_C)
 

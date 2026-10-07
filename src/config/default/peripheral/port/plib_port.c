@@ -111,6 +111,7 @@ void PORT_Initialize(void)
    PORT_REGS->GROUP[1].PORT_PMUX[15] = 0x0U;
 
    /************************** GROUP 2 Initialization *************************/
+   PORT_REGS->GROUP[2].PORT_DIR = (1UL << 18);   /* PC18 = USER_LED output */
    PORT_REGS->GROUP[2].PORT_PINCFG[0] = 0x2U;
 
    PORT_REGS->GROUP[2].PORT_PMUX[0] = 0x0U;

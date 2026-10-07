@@ -10,6 +10,9 @@
 #include "camera_capture.h"
 #include "camera_config.h"
 #include "img_preprocess.h"
+#include "peripheral/port/plib_port.h"
+
+#define USER_LED_PIN  PORT_PIN_PC18
 
 extern "C" {
     #include "TinyEngine/include/genNN.h"
@@ -72,6 +75,9 @@ static void run_person_classification(const uint8_t *frame)
     if (!present && s_margin_ema_q8 >= PERSON_ENTER_Q8)      present = true;
     else if (present && s_margin_ema_q8 <= PERSON_EXIT_Q8)   present = false;
     s_person_present = present;
+
+    if (present) PORT_PinClear(USER_LED_PIN);
+    else         PORT_PinSet(USER_LED_PIN);
 
     printf("Person: %s  logits=[%d, %d]  margin=%d  inf_us=%lu\r\n",
            present ? "YES" : "no ",

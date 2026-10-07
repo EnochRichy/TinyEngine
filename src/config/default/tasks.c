@@ -53,6 +53,7 @@
 #include "configuration.h"
 #include "definitions.h"
 #include "sys_tasks.h"
+#include "app.h"
 
 
 
@@ -79,11 +80,13 @@ void SYS_Tasks ( void )
     
 
     /* Maintain Middleware & Other Libraries */
-        /* USB Device layer tasks routine */ 
+#if USB_STREAM_ENABLED
+        /* USB Device layer tasks routine */
     USB_DEVICE_Tasks(sysObj.usbDevObject0);
 
-    /* USB FS Driver Task Routine */ 
+    /* USB FS Driver Task Routine */
     DRV_USBFSV1_Tasks(sysObj.drvUSBFSV1Object);
+#endif
 
 
 

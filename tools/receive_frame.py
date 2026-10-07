@@ -180,6 +180,10 @@ def receive_frames(dev, save_dir: Path | None, max_frames: int, byteorder: str =
     count  = 0
     t0     = time.monotonic()
 
+    if _CV2 and save_dir is None:
+        cv2.namedWindow("SAM E54 camera", cv2.WINDOW_NORMAL)
+        cv2.resizeWindow("SAM E54 camera", FRAME_W * 2, FRAME_H * 2)
+
     print("Waiting for first frame…")
 
     while True:
@@ -201,9 +205,9 @@ def receive_frames(dev, save_dir: Path | None, max_frames: int, byteorder: str =
             if not show_opencv(rgb, "SAM E54 camera"):
                 break
         else:
-            from PIL import Image  # type: ignore
-            if count % 10 == 0:
-                Image.fromarray(rgb, "RGB").show()
+            print("No display available (install opencv-python for live view)."
+                  " Use --save DIR to save frames as PNG.", file=sys.stderr)
+            break
 
         if max_frames and count >= max_frames:
             print(f"Captured {max_frames} frames, done.")
@@ -259,7 +263,10 @@ def main() -> None:
         print(f"\n{e}", file=sys.stderr)
     finally:
         if _CV2:
-            cv2.destroyAllWindows()
+            try:
+                cv2.destroyAllWindows()
+            except cv2.error:
+                pass
         usb.util.dispose_resources(dev)
 
 
