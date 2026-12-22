@@ -1,0 +1,24 @@
+# Build output
+_build/
+/ca90/*/out/
+/same54/*/out/
+*.X/build/
+*.X/dist/
+*.X/debug/
+*.X/.generated_files/
+*.X/nbproject/private/
+*.X/defmplabxtrace.log*
+*.X/mcc-manifest-autosave.yml
+# Local CMake configurations (machine-specific compiler paths)
+/ca90/*/cmake/*/local_*/
+
+# Python
+__pycache__/
+.venv*/
+
+# Per-user settings
+.claude/settings.local.json
+
+# Datasets and captures belong outside the repo
+/training/datasets/
+*.npy
