@@ -1,138 +1,117 @@
-import usb.core, usb.util, usb.backend.libusb1
-import numpy as np
+"""Capture labelled OV7670 frames from the board, with the board's own prediction for each.
+
+Shows the live camera with the board's current decision. Press a key to record a burst:
+  B = background   P = person   D = dog   SPACE = stop the burst   ESC = quit
+
+Each recorded frame is saved losslessly as the raw 160x120 camera image:
+  <out>/<class>/<session>_<n>.png   RGB888 from RGB565 with high-bit replication
+                                    (exactly invertible to the RGB565 the board used)
+and one row is appended to <out>/captures.csv:
+  file, label, board_class, board_raw_class, logit_bg, logit_person, logit_dog, margin_ema, frame_id
+
+The CSV alone gives on-device accuracy (label vs board_class). evaluate_captures.py then reruns
+the same frames through the .tflite on the PC, using the firmware's exact preprocessing.
+
+Usage:  python DatasetCapture_via_USB.py [--out dataset_3class] [--frames 200] [--every 3]
+"""
+import argparse
+import csv
+import os
+import time
+
 import cv2
-import time, os
 
-# USB configuration
-VID  = 0x04D8
-PID  = 0x0053
-EP_IN = 0x81
-PKT   = 512
+from pp_preprocess import rgb565_unpack
+from pp_usb import CLASS_NAMES, open_device, read_frame
 
-FRAME_WIDTH        = 64
-FRAME_HEIGHT       = 64
-FRAME_BPP          = 1
-FRAME_PAYLOAD_SIZE = FRAME_WIDTH * FRAME_HEIGHT * FRAME_BPP  # 4096
-FRAME_HEADER_SIZE  = 8
-FRAME_TOTAL_SIZE   = FRAME_HEADER_SIZE + FRAME_PAYLOAD_SIZE  # 4096
+KEYS = {ord("b"): "background", ord("p"): "person", ord("d"): "dog"}
+COLOURS = {"background": (60, 60, 220), "person": (60, 200, 60), "dog": (40, 200, 230)}
 
-MARKER = bytes([0xAA, 0x55, 0xAA, 0x55])
 
-# -------- Data Capture Configuration --------
-CAPTURE_FRAMES = 200
-save_folders = {
-    "p": "dataset/palm",
-    "f": "dataset/fist",
-    "t": "dataset/thumbsup"
-}
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="dataset_3class")
+    ap.add_argument("--frames", type=int, default=200, help="frames per burst")
+    ap.add_argument("--every", type=int, default=3,
+                    help="save every Nth streamed frame (more variety, fewer near-duplicates)")
+    a = ap.parse_args()
 
-# Create directories if missing
-for folder in save_folders.values():
-    os.makedirs(folder, exist_ok=True)
+    for c in CLASS_NAMES:
+        os.makedirs(os.path.join(a.out, c), exist_ok=True)
+    csv_path = os.path.join(a.out, "captures.csv")
+    new_csv = not os.path.exists(csv_path)
+    fcsv = open(csv_path, "a", newline="")
+    wr = csv.writer(fcsv)
+    if new_csv:
+        wr.writerow(["file", "label", "board_class", "board_raw_class", "logit_bg", "logit_person",
+                     "logit_dog", "margin_ema", "frame_id"])
 
-recording = False
-record_label = None
-frames_collected = 0
+    session = time.strftime("%Y%m%d_%H%M%S")
+    dev = open_device()
+    print("USB camera connected.  B = background  P = person  D = dog  SPACE = stop  ESC = quit")
+    print(f"Each burst saves {a.frames} frames (every {a.every}th) to {a.out}/<class>/\n")
 
-# Load backend for WinUSB
-backend = usb.backend.libusb1.get_backend(
-    find_library=lambda x: "./libusb-1.0.dll"
-)
+    leftover = bytearray()
+    label, saved, seen = None, 0, 0
+    counts = {c: len(os.listdir(os.path.join(a.out, c))) for c in CLASS_NAMES}
+    correct = {c: [0, 0] for c in CLASS_NAMES}
 
-dev = usb.core.find(idVendor=VID, idProduct=PID, backend=backend)
-assert dev is not None, "USB device not found"
-dev.set_configuration()
-
-print("USB camera connected.")
-print("Press P = palm   F = fist   T = thumbsup   ESC = quit")
-print(f"Each capture will store {CAPTURE_FRAMES} frames.\n")
-
-last_time = time.time()
-frame_count = 0
-
-while True:
-
-    # ---------- SYNC TO FRAME HEADER ----------
-    buffer = b''
-    header_found = False
-
-    while not header_found:
-        try:
-            chunk = bytes(dev.read(EP_IN, PKT, timeout=1000))
-        except usb.core.USBTimeoutError:
-            print("Timeout waiting for header — resyncing...")
+    while True:
+        meta, payload, leftover = read_frame(dev, leftover)
+        if payload is None:
             continue
+        rgb = rgb565_unpack(payload)
 
-        buffer += chunk
-        pos = buffer.find(MARKER)
+        if label is not None:
+            seen += 1
+            if seen % a.every == 0:
+                name = f"{session}_{counts[label]:05d}.png"
+                cv2.imwrite(os.path.join(a.out, label, name), cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+                bg, p, d = meta["logits"]
+                wr.writerow([f"{label}/{name}", label, meta["class_name"], CLASS_NAMES[meta["raw_class"]],
+                             bg, p, d, meta["margin_ema"], meta["frame_id"]])
+                counts[label] += 1
+                saved += 1
+                correct[label][0] += int(meta["class_name"] == label)
+                correct[label][1] += 1
+                if saved >= a.frames:
+                    fcsv.flush()
+                    ok, n = correct[label]
+                    print(f" >>> saved {saved} '{label}' frames (total {counts[label]}). "
+                          f"Board was right on {ok}/{n} = {100 * ok / max(n, 1):.0f}% of this burst")
+                    label = None
 
-        if pos != -1 and len(buffer) >= pos + FRAME_HEADER_SIZE:
-            header = buffer[pos:pos + FRAME_HEADER_SIZE]
-            frame_id = int.from_bytes(header[4:8], byteorder='little')
+        # ---- display: 3x video + board decision + recording state ----
+        view = cv2.resize(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), (480, 360), interpolation=cv2.INTER_NEAREST)
+        cname = meta["class_name"]
+        cv2.rectangle(view, (0, 0), (480, 28), COLOURS.get(cname, (128, 128, 128)), -1)
+        bg, p, d = meta["logits"]
+        cv2.putText(view, f"board: {cname.upper()}   bg {bg:+d}  p {p:+d}  dog {d:+d}", (8, 20),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.55, (15, 15, 15), 2, cv2.LINE_AA)
+        status = (f"REC {label}: {saved}/{a.frames}" if label else
+                  "B/P/D = record   " + "  ".join(f"{c[:3]} {counts[c]}" for c in CLASS_NAMES))
+        cv2.putText(view, status, (8, 350), cv2.FONT_HERSHEY_SIMPLEX, 0.5,
+                    (0, 0, 255) if label else (230, 230, 230), 1, cv2.LINE_AA)
+        cv2.imshow("DatasetCapture (3-class)", view)
 
-            frame_data = bytearray(buffer[pos + FRAME_HEADER_SIZE:])
-            header_found = True
-        else:
-            if len(buffer) > 3:
-                buffer = buffer[-3:]
-
-    # ---------- READ REST OF FRAME PAYLOAD ----------
-    while len(frame_data) < FRAME_PAYLOAD_SIZE:
-        try:
-            chunk = bytes(dev.read(EP_IN, PKT, timeout=1000))
-        except usb.core.USBTimeoutError:
-            print("Timeout mid-frame — resyncing...")
-            frame_data = bytearray()
+        key = cv2.waitKey(1) & 0xFF
+        if key == 27:
             break
-        frame_data.extend(chunk)
+        if key == ord(" ") and label:
+            print(f" >>> stopped '{label}' burst after {saved} frames")
+            label = None
+        if key in KEYS and label is None:
+            label, saved, seen = KEYS[key], 0, 0
+            print(f" >>> recording {a.frames} frames as '{label}'...")
 
-    if len(frame_data) > FRAME_PAYLOAD_SIZE:
-        frame_data = frame_data[:FRAME_PAYLOAD_SIZE]
+    fcsv.close()
+    cv2.destroyAllWindows()
+    print("\nboard accuracy on frames captured this session:")
+    for c in CLASS_NAMES:
+        ok, n = correct[c]
+        if n:
+            print(f"  {c:10s} {ok}/{n} = {100 * ok / n:.1f}%")
 
-    if len(frame_data) != FRAME_PAYLOAD_SIZE:
-        print("Corrupt frame size:", len(frame_data), " → resyncing")
-        continue
 
-    # Convert to image
-    frame_gray = np.frombuffer(frame_data, dtype=np.uint8)
-    frame_gray = frame_gray.reshape((FRAME_HEIGHT, FRAME_WIDTH))
-
-    # ---------- Display ----------
-    display = cv2.resize(frame_gray, (256,256), interpolation=cv2.INTER_NEAREST)
-    cv2.imshow("USB Camera Stream", display)
-
-    # ---------- FPS Calculation ----------
-    frame_count += 1
-    now = time.time()
-    if now - last_time >= 1.0:
-        fps = frame_count / (now - last_time)
-        print(f"Frame ID: {frame_id}, FPS: {fps:.1f}")
-        frame_count = 0
-        last_time   = now
-
-    # ---------- Handle Key Press ----------
-    key = cv2.waitKey(1) & 0xFF
-
-    if key == 27:  # ESC
-        break
-
-    if key in [ord("p"), ord("f"), ord("t")] and not recording:
-        recording = True
-        frames_collected = 0
-        record_label = chr(key)
-        print(f"\n >>> Recording {CAPTURE_FRAMES} frames for label '{record_label}'...\n")
-
-    # ---------- Save frames if recording ----------
-    if recording:
-        folder = save_folders[record_label]
-        filename = f"{record_label}_{frames_collected:04d}.png"
-        filepath = os.path.join(folder, filename)
-
-        cv2.imwrite(filepath, frame_gray)
-        frames_collected += 1
-
-        if frames_collected >= CAPTURE_FRAMES:
-            print(f" >>> Saved {CAPTURE_FRAMES} frames to {folder}\n")
-            recording = False
-
-cv2.destroyAllWindows()
+if __name__ == "__main__":
+    main()

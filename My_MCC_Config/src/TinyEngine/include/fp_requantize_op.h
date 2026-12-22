@@ -58,6 +58,15 @@ tinyengine_status convolve_1x1_s8_fpreq(const q7_t *input,
 		q7_t *output, const uint16_t output_x, const uint16_t output_y,
 		const uint16_t output_ch, q15_t *runtime_buf);
 
+/* odd output_ch variant (e.g. 3-class head); see convolve_1x1_s8_oddch_fpreq.c */
+tinyengine_status convolve_1x1_s8_oddch_fpreq(const q7_t *input,
+		const uint16_t input_x, const uint16_t input_y, const uint16_t input_ch,
+		const q7_t *kernel, const int32_t *bias, const float *scales,
+		const int32_t out_offset, const int32_t input_offset,
+		const int32_t out_activation_min, const int32_t out_activation_max,
+		q7_t *output, const uint16_t output_x, const uint16_t output_y,
+		const uint16_t output_ch, q15_t *runtime_buf);
+
 tinyengine_status convolve_1x1_s8_fpreq_bitmask(const q7_t *input,
 		const uint16_t input_x, const uint16_t input_y, const uint16_t input_ch,
 		const q7_t *kernel, const int32_t *bias, const float *scales,

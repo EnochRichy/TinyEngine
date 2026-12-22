@@ -2,15 +2,8 @@
 Live RGB565 camera viewer for the PersonPresence USB stream.
 
 Stream format (matches My_MCC_Config/src/app_usb.c after the dashboard upgrade):
-  per frame: 16-byte header followed by 38400 bytes of payload
-    header:
-      [0..3]   marker AA 55 AA 55
-      [4..7]   frame counter (u32 LE)
-      [8]      person flag (1 = person, 0 = no person)
-      [9]      person logit (int8)
-      [10]     no-person logit (int8)
-      [11]     reserved
-      [12..15] inference duration in microseconds (u32 LE)
+  per frame: FRAME_HEADER_SIZE-byte header (layout in pp_usb.py) followed by
+  38400 bytes of payload
     payload: 160 x 120 little-endian RGB565 (= IMG_WIDTH * IMG_HEIGHT * 2)
   payload arrives as 75 bulk-IN packets of 512 B at high speed.
 
@@ -38,7 +31,7 @@ FRAME_WIDTH        = 160
 FRAME_HEIGHT       = 120
 FRAME_BPP          = 2                   # RGB565
 FRAME_PAYLOAD_SIZE = FRAME_WIDTH * FRAME_HEIGHT * FRAME_BPP   # 38400
-FRAME_HEADER_SIZE  = 16
+from pp_usb import FRAME_HEADER_SIZE  # 20 bytes, 3-class header (see pp_usb.py)
 MARKER             = bytes([0xAA, 0x55, 0xAA, 0x55])
 
 DISPLAY_SIZE = (480, 360)                # 3x upscale (160x120 -> 480x360)

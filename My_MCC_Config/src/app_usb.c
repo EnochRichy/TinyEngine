@@ -70,16 +70,21 @@ extern APP_CAM_DATA app_camData;
 #define FRAME_HEIGHT         IMG_HEIGHT                                 // 120
 #define FRAME_BPP            2                                          // RGB565
 #define FRAME_PAYLOAD_SIZE   FRAME_BYTES                                // 38400
-/* Header layout (little-endian):
+/* Header layout (little-endian), 3-class model (background / person / dog).
+ * Bytes 0..15 keep their positions from the 2-class firmware; byte 8 is now
+ * the class id (1 still means person).
  *   [0..3]   marker AA 55 AA 55
  *   [4..7]   frame counter (u32)
- *   [8]      person flag (1 = person, 0 = no person)
+ *   [8]      debounced class id (0 = background, 1 = person, 2 = dog)
  *   [9]      person logit (int8)
- *   [10]     no-person logit (int8)
- *   [11]     inference counter (u8, wraps at 256) — host uses increments
+ *   [10]     background logit (int8)  (was: no-person logit)
+ *   [11]     inference counter (u8, wraps at 256), used by the host
  *            to compute inference FPS
- *   [12..15] last inference duration in microseconds (u32) */
-#define FRAME_HEADER_SIZE    16
+ *   [12..15] last inference duration in microseconds (u32)
+ *   [16]     dog logit (int8)
+ *   [17]     raw (unsmoothed) argmax class id
+ *   [18..19] smoothed margin of the debounced class, int8 units (int16) */
+#define FRAME_HEADER_SIZE    20
 #define FRAME_PACKET_SIZE    512
 #define FRAME_NUM_PACKETS    (FRAME_PAYLOAD_SIZE / FRAME_PACKET_SIZE)   // 75
 
@@ -362,7 +367,7 @@ void APP_USB_Tasks (void )
                 /* Latch the most recent ML state alongside the frame so the
                  * host sees decision + frame as one atomic record. The values
                  * lag the displayed pixels by exactly one inference cycle. */
-                frameHeader[8]  = APP_ML_GetPersonPresent() ? 1u : 0u;
+                frameHeader[8]  = APP_ML_GetClass();
                 frameHeader[9]  = (uint8_t)APP_ML_GetPersonLogit();
                 frameHeader[10] = (uint8_t)APP_ML_GetNoPersonLogit();
                 frameHeader[11] = APP_ML_GetInferenceCount();
@@ -372,6 +377,12 @@ void APP_USB_Tasks (void )
                 frameHeader[13] = (uint8_t)((inf_us >>  8) & 0xFF);
                 frameHeader[14] = (uint8_t)((inf_us >> 16) & 0xFF);
                 frameHeader[15] = (uint8_t)((inf_us >> 24) & 0xFF);
+
+                frameHeader[16] = (uint8_t)APP_ML_GetDogLogit();
+                frameHeader[17] = APP_ML_GetRawClass();
+                int16_t m_ema   = APP_ML_GetMarginEma();
+                frameHeader[18] = (uint8_t)((uint16_t)m_ema & 0xFF);
+                frameHeader[19] = (uint8_t)(((uint16_t)m_ema >> 8) & 0xFF);
 
                 streamingInProgress        = true;
                 txPacketIndex              = 0;            // next: payload packet 0

@@ -41,6 +41,7 @@ set(ML_OV7670_GFX_default_default_XC32_FILE_TYPE_compile
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_ch48_fpreq.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_ch8_fpreq.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_oddch_fpreq.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq_mask.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq_mask_partialCH.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/TinyEngine/src/kernels/fp_requantize_op/convolve_s8_kernel3_inputch3_stride2_pad1_fpreq.c"
