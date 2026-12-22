@@ -18,7 +18,6 @@ extern "C" {
 #endif
 
 typedef void (*cam_hal_isr_cb_t)(void);
-typedef void (*cam_hal_dma_done_cb_t)(void);
 
 bool cam_hal_i2c_write(uint8_t reg_addr, uint8_t reg_value);
 
@@ -39,19 +38,19 @@ void cam_hal_mclk_stop(void);
  * DMA reads it as a fixed source (no auto-increment) per PCLK event. */
 const volatile uint8_t *cam_hal_port_in_byte(void);
 
-/* Configure the capture DMA channel:
- *   src = cam_hal_port_in_byte() (no increment)
- *   dst = dest_buf (byte increment)
- *   beat = 1 byte, block = len, trigger = one beat per EVSYS event,
- *   block-complete IRQ = enabled. */
-void cam_hal_dma_configure_byte_capture(uint8_t *dest_buf, uint32_t len);
-void cam_hal_dma_start(void);
+/* Capture DMA channel: fixed source cam_hal_port_in_byte(), byte beats,
+ * destination increment, one beat per EVSYS event, no interrupts. */
+void cam_hal_dma_init(void);
+/* Abort whatever is running and prepare to receive one line. ISR-safe. */
+void cam_hal_dma_arm_line(uint8_t *dest_buf, uint32_t len);
+/* Call at end of line: 0 if the armed line is complete, else the number of
+ * bytes that never arrived (at least 1). */
+uint32_t cam_hal_dma_line_missing(void);
 void cam_hal_dma_stop(void);
-void cam_hal_dma_register_block_complete_cb(cam_hal_dma_done_cb_t cb);
 
 /* Event fabric wiring:
  *   EIC PCLK line  : falling sense, event-output on, CPU IRQ off.
- *   EIC HSYNC line : rising sense, CPU IRQ on, glitch filter on.
+ *   EIC HSYNC line : falling sense (end of line), CPU IRQ on, glitch filter on.
  *   EIC VSYNC line : rising sense, CPU IRQ on, glitch filter on.
  *   EVSYS channel  : gen = PCLK EIC line, user = DMAC channel trigger. */
 void cam_hal_eic_register_hsync_cb(cam_hal_isr_cb_t cb);

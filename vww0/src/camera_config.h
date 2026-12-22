@@ -25,11 +25,11 @@
 #define CAM_BYTES_PER_PIXEL         2U
 #define CAM_FRAME_BYTES             (CAM_FRAME_WIDTH * CAM_FRAME_HEIGHT * CAM_BYTES_PER_PIXEL)
 
-/* End-of-frame detection: VSYNC ISR rearms the DMA when line_index reaches
- * this many lines. Slightly less than CAM_FRAME_HEIGHT gives the DMA a
- * conservative margin — the last few HREFs after the sensor's active region
- * are ignored so the DMA is already re-primed by the next VSYNC. */
+/* A frame that VSYNC ends early is still accepted from this many lines on. */
 #define CAM_END_OF_FRAME_LINE_THRESHOLD  (CAM_FRAME_HEIGHT - 5U)
+
+/* After this many rejected frames in a row, deliver the next one anyway. */
+#define CAM_MAX_CONSECUTIVE_REJECTS      10U
 
 /* ---------------------------------------------------------------------------
  * Data-bus wiring
@@ -57,7 +57,7 @@
  *   - EVSYS channel 0 carries PCLK events
  *   - EVSYS user  5  = EVENT_ID_USER_DMAC_CH_0 (DMAC channel-0 trigger user)
  *   - EIC EXTINT  0  = PCLK  on PB16 (falling, event-only, no CPU IRQ)
- *   - EIC EXTINT 14  = HSYNC on PB14 (rising, CPU IRQ)
+ *   - EIC EXTINT 14  = HSYNC on PB14 (falling = end of line, CPU IRQ)
  *   - EIC EXTINT 15  = VSYNC on PB15 (rising, CPU IRQ)
  * ------------------------------------------------------------------------- */
 #define CAM_DMA_CHANNEL             0U

@@ -35,6 +35,7 @@ void camera_capture_resume(void);
 
 bool camera_capture_frame_ready(void);
 const uint8_t *camera_capture_get_frame(void);
+/* The frame stays untouched until released. After pause(), also unpause(). */
 void camera_capture_release_frame(void);
 
 /* Call from the main loop. Promotes DMA-done frames to consumer-visible
