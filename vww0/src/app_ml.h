@@ -10,6 +10,7 @@ extern "C" {
 
 void APP_ML_Initialize(void);
 void APP_ML_Tasks(void);
+void APP_ML_RunInference(void);
 
 bool    APP_ML_GetPersonPresent(void);
 int8_t  APP_ML_GetPersonLogit(void);

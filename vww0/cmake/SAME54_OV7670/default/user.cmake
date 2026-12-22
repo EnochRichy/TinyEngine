@@ -15,6 +15,7 @@ set(TINYENGINE_INCLUDES
 
 # ── Additional C sources ─────────────────────────────────────────────
 set(TINYENGINE_C_SOURCES
+    "${SRC}/power_mgmt.c"
     "${SRC}/img_preprocess.c"
 
     # codegen: model graph + depthwise kernels
