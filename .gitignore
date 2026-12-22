@@ -1,0 +1,4 @@
+_build/
+out/
+.claude/settings.local.json
+__pycache__/
