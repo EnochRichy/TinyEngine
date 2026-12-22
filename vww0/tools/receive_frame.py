@@ -3,15 +3,18 @@
 receive_frame.py — receive and display continuous OV7670 RGB565 frames
                    from the SAM E54 USB bulk vendor stream.
 
-Wire format (per frame, 38 416 bytes total):
+Wire format (per frame, 38 420 bytes total; 3-class firmware):
     [0..3]   AA 55 AA 55     sync marker
     [4..7]   frame counter   (u32 LE)
-    [8]      person_present  (0 or 1)
+    [8]      class id        (debounced: 0 background, 1 person, 2 dog)
     [9]      person_logit    (int8)
-    [10]     no_person_logit (int8)
+    [10]     background logit(int8)
     [11]     inference_count (uint8)
     [12..15] inference_us    (u32 LE)
-    [16..]   160*120*2 bytes RGB565 payload (little-endian)
+    [16]     dog_logit       (int8)
+    [17]     raw class id    (argmax of the last frame)
+    [18..19] margin_ema      (int16 LE)
+    [20..]   160*120*2 bytes RGB565 payload (little-endian)
 
 The firmware sends via USB_DEVICE_EndpointWrite on a raw bulk IN endpoint —
 no CDC/serial driver involved.  This script uses PyUSB to read that endpoint
@@ -63,7 +66,8 @@ PKT_SIZE    = 512           # read this many bytes per usb.read() call
 
 # ── Frame constants ───────────────────────────────────────────────────────────
 MARKER          = bytes([0xAA, 0x55, 0xAA, 0x55])
-HEADER_SIZE     = 16
+HEADER_SIZE     = 20
+CLASS_NAMES     = ["background", "person", "dog"]
 FRAME_W         = 160
 FRAME_H         = 120
 PAYLOAD_BYTES   = FRAME_W * FRAME_H * 2   # 38 400
@@ -139,19 +143,23 @@ class FrameReader:
             self._fill(HEADER_SIZE)
 
             frame_cnt = struct.unpack_from("<I", self._buf, 4)[0]
-            person    = self._buf[8]
+            cls       = self._buf[8]
             p_logit   = struct.unpack_from("b", self._buf, 9)[0]
             np_logit  = struct.unpack_from("b", self._buf, 10)[0]
             inf_count = self._buf[11]
             inf_us    = struct.unpack_from("<I", self._buf, 12)[0]
+            d_logit   = struct.unpack_from("b", self._buf, 16)[0]
+            raw_cls   = self._buf[17]
+            m_ema     = struct.unpack_from("<h", self._buf, 18)[0]
 
             del self._buf[:HEADER_SIZE]
             self._fill(PAYLOAD_BYTES)
             payload = bytes(self._buf[:PAYLOAD_BYTES])
             del self._buf[:PAYLOAD_BYTES]
 
-            meta = dict(frame=frame_cnt, person=bool(person),
+            meta = dict(frame=frame_cnt, cls=cls, raw_cls=raw_cls, person=(cls == 1),
                         person_logit=p_logit, no_person_logit=np_logit,
+                        dog_logit=d_logit, margin_ema=m_ema,
                         inferences=inf_count, inference_us=inf_us)
             return payload, meta
 
@@ -191,9 +199,11 @@ def receive_frames(dev, save_dir: Path | None, max_frames: int, byteorder: str =
 
         count += 1
         fps = count / max(time.monotonic() - t0, 1e-6)
-        person_str = "PERSON" if meta["person"] else "------"
+        name = lambda c: CLASS_NAMES[c] if c < len(CLASS_NAMES) else f"?{c}"
         print(f"  Frame {count:5d}  {FRAME_W}×{FRAME_H}  {fps:.1f} fps  "
-              f"{person_str}  logit={meta['person_logit']:+d}/{meta['no_person_logit']:+d}  "
+              f"{name(meta['cls']).upper():10s} raw={name(meta['raw_cls']):10s} "
+              f"logits bg/person/dog={meta['no_person_logit']:+d}/{meta['person_logit']:+d}/{meta['dog_logit']:+d}  "
+              f"ema={meta['margin_ema']:+d}  "
               f"inf={meta['inference_us']}us")
 
         rgb = rgb565_to_rgb888(payload, FRAME_W, FRAME_H, byteorder)

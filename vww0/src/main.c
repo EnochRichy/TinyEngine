@@ -9,6 +9,13 @@
 #include "app_ml.h"
 #include "power_mgmt.h"
 
+/* 0 (default): 3-class person/dog/background inference loop.
+ * 1: standby power measurement (SYS_Initialize, then STANDBY). */
+#ifndef MAIN_STANDBY_POWER_TEST
+#define MAIN_STANDBY_POWER_TEST  0
+#endif
+
+#if MAIN_STANDBY_POWER_TEST
 #define TARGET_FPS          2U
 #define CYCLE_PERIOD_MS     (1000U / TARGET_FPS)
 #define CPU_FREQ_HZ         120000000UL
@@ -16,7 +23,11 @@
  * DWT stops during WFI so this overhead isn't measured by the cycle timer. */
 #define CAM_OVERHEAD_MS     120U
 
+#endif /* MAIN_STANDBY_POWER_TEST */
+
 static uint8_t frame[CAM_FRAME_BYTES];
+
+#if MAIN_STANDBY_POWER_TEST
 
 static inline uint32_t dwt_cyccnt(void)
 {
@@ -61,3 +72,24 @@ int main(void)
 
     return EXIT_FAILURE;
 }
+
+#else /* inference */
+
+int main(void)
+{
+    SYS_Initialize(NULL);
+    camera_capture_init(frame);
+    APP_ML_Initialize();
+
+    printf("---- PersonPresence E54 (3-class: background/person/dog) ----\r\n");
+    while (true)
+    {
+        camera_capture_service();
+        APP_ML_Tasks();
+        SYS_Tasks();
+    }
+
+    return EXIT_FAILURE;
+}
+
+#endif /* MAIN_STANDBY_POWER_TEST */

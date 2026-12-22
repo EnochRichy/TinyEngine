@@ -39,7 +39,7 @@ static uint32_t s_dbgFrameCount = 0;
 
 #define FRAME_PACKET_SIZE   64U
 #define FRAME_PAYLOAD_SIZE  CAM_FRAME_BYTES                             /* 38400 */
-#define FRAME_HEADER_SIZE   16U
+#define FRAME_HEADER_SIZE   20U   /* 3-class layout, see pp_usb.py */
 #define FRAME_NUM_PACKETS   (FRAME_PAYLOAD_SIZE / FRAME_PACKET_SIZE)    /* 600  */
 
 static uint8_t         s_header[FRAME_HEADER_SIZE];
@@ -242,7 +242,7 @@ void APP_Tasks(void)
                         s_header[6] = (uint8_t)((cnt >> 16) & 0xFFU);
                         s_header[7] = (uint8_t)((cnt >> 24) & 0xFFU);
                     }
-                    s_header[8]  = APP_ML_GetPersonPresent() ? 1U : 0U;
+                    s_header[8]  = APP_ML_GetClass();   /* 0 bg, 1 person, 2 dog (was person flag) */
                     s_header[9]  = (uint8_t)APP_ML_GetPersonLogit();
                     s_header[10] = (uint8_t)APP_ML_GetNoPersonLogit();
                     s_header[11] = APP_ML_GetInferenceCount();
@@ -252,6 +252,13 @@ void APP_Tasks(void)
                         s_header[13] = (uint8_t)((inf_us >> 8) & 0xFFU);
                         s_header[14] = (uint8_t)((inf_us >> 16) & 0xFFU);
                         s_header[15] = (uint8_t)((inf_us >> 24) & 0xFFU);
+                    }
+                    s_header[16] = (uint8_t)APP_ML_GetDogLogit();
+                    s_header[17] = APP_ML_GetRawClass();
+                    {
+                        uint16_t m = (uint16_t)APP_ML_GetMarginEma();
+                        s_header[18] = (uint8_t)(m & 0xFFU);
+                        s_header[19] = (uint8_t)(m >> 8);
                     }
 
                     s_txPacketIndex            = 0U;

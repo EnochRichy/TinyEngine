@@ -44,8 +44,8 @@ data:
     - children:
       - attributes:
           id: stdio
-          x: '430'
-          y: '256'
+          x: '437'
+          y: '336'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph

@@ -46,6 +46,7 @@ set(TINYENGINE_C_SOURCES
     "${SRC}/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_ch24_fpreq.c"
     "${SRC}/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_ch48_fpreq.c"
     "${SRC}/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq.c"
+    "${SRC}/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_oddch_fpreq.c"   # odd output_ch (3-class head)
     "${SRC}/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq_mask.c"
     "${SRC}/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq_mask_partialCH.c"
     "${SRC}/TinyEngine/src/kernels/fp_requantize_op/convolve_s8_kernel3_inputch3_stride2_pad1_fpreq.c"

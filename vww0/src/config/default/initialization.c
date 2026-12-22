@@ -237,11 +237,6 @@ void SYS_Initialize ( void* data )
 
     CLOCK_Initialize();
 
-
-PM_REGS->PM_SLEEPCFG = (uint8_t)PM_SLEEPCFG_SLEEPMODE_STANDBY_Val;
-    while ((PM_REGS->PM_INTFLAG & PM_INTFLAG_SLEEPRDY_Msk) == 0U) { }
-    __WFI();
-
     SERCOM3_I2C_Initialize();
 
     SERCOM2_USART_Initialize();

@@ -17,7 +17,7 @@ extern "C" {
 #endif
 
 /* Set to 0 to disable USB camera streaming (inference-only mode) */
-#define USB_STREAM_ENABLED  0
+#define USB_STREAM_ENABLED  1
 
 #if USB_STREAM_ENABLED
 

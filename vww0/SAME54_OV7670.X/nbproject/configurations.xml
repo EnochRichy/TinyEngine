@@ -371,6 +371,77 @@
           <itemPath>../src/config/default/usb_device_init_data.c</itemPath>
         </logicalFolder>
       </logicalFolder>
+      <logicalFolder name="TinyEngine"
+                     displayName="TinyEngine (from user.cmake)"
+                     projectFiles="true">
+        <itemPath>../src/power_mgmt.c</itemPath>
+        <itemPath>../src/img_preprocess.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/genModel.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel3x3_stride1_inplace_CHW_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel3x3_stride1_inplace_CHW_fpreq_bitmask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel3x3_stride1_inplace_CHW_fpreq_mask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel3x3_stride2_inplace_CHW_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel3x3_stride2_inplace_CHW_fpreq_bitmask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel3x3_stride2_inplace_CHW_fpreq_mask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel5x5_stride1_inplace_CHW_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel5x5_stride1_inplace_CHW_fpreq_bitmask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel5x5_stride1_inplace_CHW_fpreq_mask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel5x5_stride2_inplace_CHW_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel5x5_stride2_inplace_CHW_fpreq_bitmask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel5x5_stride2_inplace_CHW_fpreq_mask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel7x7_stride1_inplace_CHW_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel7x7_stride1_inplace_CHW_fpreq_bitmask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel7x7_stride1_inplace_CHW_fpreq_mask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel7x7_stride2_inplace_CHW_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel7x7_stride2_inplace_CHW_fpreq_bitmask.c</itemPath>
+        <itemPath>../src/TinyEngine/codegen/Source/depthwise_kernel7x7_stride2_inplace_CHW_fpreq_mask.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/add_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_ch8_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_ch16_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_ch24_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_ch48_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_oddch_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq_mask.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_1x1_s8_fpreq_mask_partialCH.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/convolve_s8_kernel3_inputch3_stride2_pad1_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/fp_requantize_op/mat_mul_kernels_fpreq.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/add.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/arm_convolve_s8_4col.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/arm_nn_mat_mult_kernel3_input3_s8_s16.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/arm_nn_mat_mult_kernel_s8_s16.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/arm_nn_mat_mult_kernel_s8_s16_reordered_8mul.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/arm_nn_mat_mult_kernel_s8_s16_reordered_oddch.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/avgpooling.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/concat_ch.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8_SRAM.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8_ch8.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8_ch16.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8_ch24.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8_ch48.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8_kbuf.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8_oddch.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_1x1_s8_skip_pad.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_s8_kernel2x3_inputch3_stride2_pad1.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_s8_kernel3_inputch3_stride2_pad1.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_s8_kernel3_stride1_pad1.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_s8_kernel3x2_inputch3_stride2_pad1.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_u8_kernel3_inputch3_stride1_pad1.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/convolve_u8_kernel3_inputch3_stride2_pad1.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/element_mult.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/fully_connected.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/mat_mul_fp.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/mat_mult_kernels.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/maxpooling.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/patchpadding_convolve_s8_kernel3_inputch3_stride2.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/patchpadding_depthwise_kernel3x3_stride1_inplace_CHW.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/patchpadding_depthwise_kernel3x3_stride2_inplace_CHW.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/patchpadding_kbuf_convolve_s8_kernel3_inputch3_stride2.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/stable_softmax.c</itemPath>
+        <itemPath>../src/TinyEngine/src/kernels/int_forward_op/upsample_byte.c</itemPath>
+        <itemPath>../src/app_ml.cpp</itemPath>
+      </logicalFolder>
       <itemPath>../src/main.c</itemPath>
       <itemPath>../src/camera_capture.c</itemPath>
       <itemPath>../src/camera_hal_same54.c</itemPath>
@@ -391,7 +462,7 @@
         <targetPluginBoard></targetPluginBoard>
         <platformTool>EdbgTool</platformTool>
         <languageToolchain>XC32</languageToolchain>
-        <languageToolchainVersion>4.60</languageToolchainVersion>
+        <languageToolchainVersion>5.10</languageToolchainVersion>
         <platform>3</platform>
       </toolsSet>
       <packs>
@@ -443,7 +514,7 @@
         <property key="exclude-floating-point" value="false"/>
         <property key="expand-pragma-config" value="false"/>
         <property key="extra-include-directories"
-                  value="../src;../src/config/default;../src/packs/ATSAME54P20A_DFP;../src/packs/CMSIS/;../src/packs/CMSIS/CMSIS/Core/Include"/>
+                  value="../src;../src/config/default;../src/packs/ATSAME54P20A_DFP;../src/packs/CMSIS/;../src/packs/CMSIS/CMSIS/Core/Include;../src/TinyEngine/include;../src/TinyEngine/include/arm_cmsis;../src/TinyEngine/codegen/Include;../src/packs/CMSIS/CMSIS/NN/Include"/>
         <property key="generate-16-bit-code" value="false"/>
         <property key="generate-micro-compressed-code" value="false"/>
         <property key="isolate-each-function" value="true"/>
@@ -563,7 +634,7 @@
         <property key="exceptions" value="true"/>
         <property key="exclude-floating-point" value="false"/>
         <property key="extra-include-directories"
-                  value="../src;../src/config/default;../src/packs/ATSAME54P20A_DFP;../src/packs/CMSIS/;../src/packs/CMSIS/CMSIS/Core/Include"/>
+                  value="../src;../src/config/default;../src/packs/ATSAME54P20A_DFP;../src/packs/CMSIS/;../src/packs/CMSIS/CMSIS/Core/Include;../src/TinyEngine/include;../src/TinyEngine/include/arm_cmsis;../src/TinyEngine/codegen/Include;../src/packs/CMSIS/CMSIS/NN/Include"/>
         <property key="generate-16-bit-code" value="false"/>
         <property key="generate-micro-compressed-code" value="false"/>
         <property key="isolate-each-function" value="true"/>

@@ -22,8 +22,8 @@ data:
     - children:
       - attributes:
           id: usb_device
-          x: '469'
-          y: '404'
+          x: '753'
+          y: '343'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph
