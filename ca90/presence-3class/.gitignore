@@ -1,0 +1,5 @@
+_build/
+out/
+.claude/settings.local.json
+__pycache__/
+cmake/ML_OV7670_GFX/local_xc32v510/
