@@ -1,7 +1,7 @@
 {
     "hashFileVersion": "1.1.0",
-    "projectFileHash": "eaef2461090421dd5a303b9b35e2401f646bd1cc416d98e94e58a395feee3be0",
-    "cmakeFilesHash": "775979a6d602da56d8ced0efdceb16c3a2e0da27451307049042d20beb555cf3",
-    "cmakerVersion": "4.2.2",
+    "projectFileHash": "5d45cd961f544a3cceaf9aee67d23118724d1a8af7dd9bbf8e6f3d9272af7465",
+    "cmakeFilesHash": "bc45ec5da978e1c0f71ffb56fc2242aa65188c6a9e02979f9ba7744369b78883",
+    "cmakerVersion": "5.0.2",
     "workspacePath": "d:/tinyengine"
 }

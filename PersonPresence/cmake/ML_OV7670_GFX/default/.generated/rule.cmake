@@ -102,12 +102,3 @@ function(ML_OV7670_GFX_default_link_rule target)
     target_link_options(${target} PRIVATE "${options}")
     target_compile_definitions(${target} PRIVATE "XPRJ_default=default")
 endfunction()
-function(ML_OV7670_GFX_default_bin2hex_rule target)
-    add_custom_target(
-        ML_OV7670_GFX_default_Bin2Hex ALL
-        COMMAND ${MP_BIN2HEX} ${ML_OV7670_GFX_default_image_name}
-        WORKING_DIRECTORY ${ML_OV7670_GFX_default_output_dir}
-        BYPRODUCTS "${ML_OV7670_GFX_default_output_dir}/${ML_OV7670_GFX_default_image_base_name}.hex"
-        COMMENT "Convert build file to .hex")
-    add_dependencies(ML_OV7670_GFX_default_Bin2Hex ${target})
-endfunction()

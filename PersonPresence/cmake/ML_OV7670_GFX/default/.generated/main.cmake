@@ -3,6 +3,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/file.cmake")
 
 set(ML_OV7670_GFX_default_library_list )
 
+set(OUTPUT_SUFFIX elf)
 # Handle files with suffix s, for group default-XC32
 if(ML_OV7670_GFX_default_default_XC32_FILE_TYPE_assemble)
 add_library(ML_OV7670_GFX_default_default_XC32_assemble OBJECT ${ML_OV7670_GFX_default_default_XC32_FILE_TYPE_assemble})
@@ -43,42 +44,27 @@ add_library(ML_OV7670_GFX_default_default_XC32_dependentObject OBJECT ${ML_OV767
 
 endif()
 
-# Handle files with suffix elf, for group default-XC32
-if(ML_OV7670_GFX_default_default_XC32_FILE_TYPE_bin2hex)
-add_library(ML_OV7670_GFX_default_default_XC32_bin2hex OBJECT ${ML_OV7670_GFX_default_default_XC32_FILE_TYPE_bin2hex})
-    ML_OV7670_GFX_default_default_XC32_bin2hex_rule(ML_OV7670_GFX_default_default_XC32_bin2hex)
-    list(APPEND ML_OV7670_GFX_default_library_list "$<TARGET_OBJECTS:ML_OV7670_GFX_default_default_XC32_bin2hex>")
-
-endif()
-
 
 # Main target for this project
 add_executable(ML_OV7670_GFX_default_image_ENuhp3_n ${ML_OV7670_GFX_default_library_list})
 
-if(NOT CMAKE_HOST_WIN32)
-    set_target_properties(ML_OV7670_GFX_default_image_ENuhp3_n PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${ML_OV7670_GFX_default_output_dir}")
-endif()
 set_target_properties(ML_OV7670_GFX_default_image_ENuhp3_n PROPERTIES
     OUTPUT_NAME "default"
-    SUFFIX ".elf")
+    SUFFIX ".elf"
+    RUNTIME_OUTPUT_DIRECTORY "${ML_OV7670_GFX_default_output_dir}")
 target_link_libraries(ML_OV7670_GFX_default_image_ENuhp3_n PRIVATE ${ML_OV7670_GFX_default_default_XC32_FILE_TYPE_link})
-
 # Add the link options from the rule file.
 ML_OV7670_GFX_default_link_rule( ML_OV7670_GFX_default_image_ENuhp3_n)
 
-# Call bin2hex function from the rule file
-ML_OV7670_GFX_default_bin2hex_rule(ML_OV7670_GFX_default_image_ENuhp3_n)
-if(CMAKE_HOST_WIN32)
-    add_custom_command(
-        TARGET ML_OV7670_GFX_default_image_ENuhp3_n
-        POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${ML_OV7670_GFX_default_output_dir}
-        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:ML_OV7670_GFX_default_image_ENuhp3_n> ${ML_OV7670_GFX_default_output_dir}/${ML_OV7670_GFX_default_original_image_name}
-        BYPRODUCTS ${ML_OV7670_GFX_default_output_dir}/${ML_OV7670_GFX_default_original_image_name}
-        COMMENT "Copying elf to out location")
-    set_property(
-        TARGET ML_OV7670_GFX_default_image_ENuhp3_n
-        APPEND PROPERTY ADDITIONAL_CLEAN_FILES
-        ${ML_OV7670_GFX_default_output_dir}/${ML_OV7670_GFX_default_original_image_name})
-endif()
+# Add bin2hex target for converting built file to a .hex file.
+string(REGEX REPLACE [.]elf$ .hex ML_OV7670_GFX_default_image_name_hex ${ML_OV7670_GFX_default_image_name})
+add_custom_target(ML_OV7670_GFX_default_Bin2Hex ALL
+    COMMAND ${MP_BIN2HEX} \"${ML_OV7670_GFX_default_output_dir}/${ML_OV7670_GFX_default_image_name}\"
+    DEPENDS "${ML_OV7670_GFX_default_output_dir}/${ML_OV7670_GFX_default_image_name}"
+    BYPRODUCTS ${ML_OV7670_GFX_default_output_dir}/${ML_OV7670_GFX_default_image_name_hex}
+    COMMENT "Convert built file to .hex")
+add_dependencies(ML_OV7670_GFX_default_Bin2Hex ML_OV7670_GFX_default_image_ENuhp3_n)
+
+
+
 

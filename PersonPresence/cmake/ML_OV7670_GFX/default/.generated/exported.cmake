@@ -1,4 +1,4 @@
-set(DEPENDENT_MP_BIN2HEXML_OV7670_GFX_default_ENuhp3_n "c:/Program Files/Microchip/xc32/v4.60/bin/xc32-bin2hex.exe")
+set(DEPENDENT_MP_BIN2HEXML_OV7670_GFX_default_ENuhp3_n "c:/Program Files/Microchip/xc32/v5.10/bin/xc32-bin2hex.exe")
 set(DEPENDENT_DEPENDENT_TARGET_ELFML_OV7670_GFX_default_ENuhp3_n ${CMAKE_CURRENT_LIST_DIR}/../../../../out/ML_OV7670_GFX/default.elf)
 set(DEPENDENT_TARGET_DIRML_OV7670_GFX_default_ENuhp3_n ${CMAKE_CURRENT_LIST_DIR}/../../../../out/ML_OV7670_GFX)
 set(DEPENDENT_BYPRODUCTSML_OV7670_GFX_default_ENuhp3_n ${DEPENDENT_TARGET_DIRML_OV7670_GFX_default_ENuhp3_n}/${sourceFileNameML_OV7670_GFX_default_ENuhp3_n}.c)

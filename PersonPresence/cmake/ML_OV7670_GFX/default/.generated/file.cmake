@@ -396,7 +396,6 @@ set_source_files_properties(${ML_OV7670_GFX_default_default_XC32_FILE_TYPE_compi
 set(ML_OV7670_GFX_default_default_XC32_FILE_TYPE_link
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/packs/CMSIS/CMSIS/DSP/Lib/GCC/libarm_cortexM4lf_math.a"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/packs/CMSIS/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a")
-set(ML_OV7670_GFX_default_default_XC32_FILE_TYPE_bin2hex)
 
 # The linker script used for the build.
 set(ML_OV7670_GFX_default_LINKER_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/../../../My_MCC_Config/src/config/default/PIC32CZ8110CA90208.ld")
