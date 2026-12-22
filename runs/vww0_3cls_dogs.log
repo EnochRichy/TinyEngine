@@ -1,0 +1,31 @@
+extra stanford_dogs: 8000 images [0, 0, 8000]
+device cpu threads 12 | train 38958 [14250, 14250, 10458] val 1629 [750, 750, 129] test 4496 [2206, 2174, 116]
+model mcunet-vww0 res 64 params 0.369M
+[head 1/3] lr 0.0500 train loss 0.847 acc 66.49 | val loss 0.550 acc 80.85 bal 73.72 [bac=76.5 per=89.6 dog=55.0] | 28s (1379 img/s)
+[head 2/3] lr 0.0500 train loss 0.809 acc 69.37 | val loss 0.515 acc 81.22 bal 73.13 [bac=78.4 per=89.1 dog=51.9] | 31s (1272 img/s)
+[head 3/3] lr 0.0500 train loss 0.801 acc 69.83 | val loss 0.521 acc 80.85 bal 73.94 [bac=77.5 per=88.5 dog=55.8] | 27s (1425 img/s)
+[full 1/20] lr 0.0100 train loss 0.773 acc 72.21 | val loss 0.464 acc 81.89 bal 75.98 [bac=79.6 per=87.9 dog=60.5] | 156s (250 img/s)
+[full 2/20] lr 0.0099 train loss 0.685 acc 77.75 | val loss 0.466 acc 81.71 bal 77.98 [bac=78.5 per=87.2 dog=68.2] | 154s (253 img/s)
+[full 3/20] lr 0.0097 train loss 0.659 acc 79.25 | val loss 0.442 acc 83.30 bal 77.21 [bac=82.0 per=88.4 dog=61.2] | 171s (227 img/s)
+[full 4/20] lr 0.0094 train loss 0.647 acc 79.92 | val loss 0.455 acc 83.36 bal 78.54 [bac=81.9 per=87.9 dog=65.9] | 196s (199 img/s)
+[full 5/20] lr 0.0089 train loss 0.635 acc 80.65 | val loss 0.438 acc 83.73 bal 78.17 [bac=83.2 per=87.7 dog=63.6] | 171s (228 img/s)
+[full 6/20] lr 0.0084 train loss 0.628 acc 81.32 | val loss 0.441 acc 83.00 bal 77.42 [bac=82.5 per=86.9 dog=62.8] | 161s (241 img/s)
+[full 7/20] lr 0.0077 train loss 0.624 acc 81.29 | val loss 0.443 acc 83.30 bal 78.50 [bac=82.7 per=86.9 dog=65.9] | 172s (226 img/s)
+[full 8/20] lr 0.0070 train loss 0.621 acc 81.60 | val loss 0.433 acc 83.61 bal 78.08 [bac=83.5 per=87.2 dog=63.6] | 164s (237 img/s)
+[full 9/20] lr 0.0062 train loss 0.612 acc 81.98 | val loss 0.444 acc 83.55 bal 79.10 [bac=82.9 per=86.9 dog=67.4] | 171s (228 img/s)
+[full 10/20] lr 0.0054 train loss 0.607 acc 82.22 | val loss 0.437 acc 83.79 bal 79.07 [bac=82.7 per=87.9 dog=66.7] | 148s (263 img/s)
+[full 11/20] lr 0.0046 train loss 0.607 acc 82.15 | val loss 0.429 acc 84.04 bal 77.53 [bac=84.4 per=87.7 dog=60.5] | 152s (256 img/s)
+[full 12/20] lr 0.0038 train loss 0.604 acc 82.56 | val loss 0.431 acc 84.04 bal 78.39 [bac=84.1 per=87.5 dog=63.6] | 152s (255 img/s)
+[full 13/20] lr 0.0030 train loss 0.602 acc 82.45 | val loss 0.440 acc 83.86 bal 79.11 [bac=83.6 per=87.1 dog=66.7] | 143s (273 img/s)
+[full 14/20] lr 0.0023 train loss 0.596 acc 82.79 | val loss 0.434 acc 83.98 bal 79.41 [bac=83.5 per=87.3 dog=67.4] | 143s (273 img/s)
+[full 15/20] lr 0.0016 train loss 0.595 acc 83.15 | val loss 0.441 acc 83.73 bal 79.45 [bac=83.1 per=87.1 dog=68.2] | 144s (270 img/s)
+[full 16/20] lr 0.0011 train loss 0.595 acc 83.15 | val loss 0.431 acc 84.10 bal 79.07 [bac=83.3 per=88.0 dog=65.9] | 145s (268 img/s)
+[full 17/20] lr 0.0006 train loss 0.597 acc 83.03 | val loss 0.433 acc 84.16 bal 79.55 [bac=83.9 per=87.3 dog=67.4] | 148s (263 img/s)
+[full 18/20] lr 0.0003 train loss 0.593 acc 83.01 | val loss 0.425 acc 83.98 bal 77.92 [bac=84.7 per=87.1 dog=62.0] | 155s (251 img/s)
+[full 19/20] lr 0.0001 train loss 0.592 acc 83.04 | val loss 0.428 acc 84.28 bal 79.21 [bac=84.0 per=87.7 dog=65.9] | 152s (257 img/s)
+[full 20/20] lr 0.0000 train loss 0.599 acc 82.72 | val loss 0.430 acc 83.92 bal 78.30 [bac=84.4 per=86.9 dog=63.6] | 150s (259 img/s)
+best (full ep 17) TEST loss 0.430 acc 84.14 bal 79.08 [bac=83.3 per=85.9 dog=68.1]
+confusion (rows = true, cols = pred): ['background', 'person', 'dog']
+  background [1837, 144, 225]
+  person     [214, 1867, 93]
+  dog        [18, 19, 79]

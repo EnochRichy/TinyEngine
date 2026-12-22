@@ -1,0 +1,13 @@
+file,label,board_class,board_raw_class,logit_bg,logit_person,logit_dog,margin_ema,frame_id
+background/fake_000.png,background,background,background,10,0,-5,3,0
+person/fake_001.png,person,person,person,10,0,-5,3,1
+dog/fake_002.png,dog,dog,dog,10,0,-5,3,2
+background/fake_003.png,background,background,background,10,0,-5,3,3
+person/fake_004.png,person,person,person,10,0,-5,3,4
+dog/fake_005.png,dog,dog,dog,10,0,-5,3,5
+background/fake_006.png,background,background,background,10,0,-5,3,6
+person/fake_007.png,person,person,person,10,0,-5,3,7
+dog/fake_008.png,dog,dog,dog,10,0,-5,3,8
+background/fake_009.png,background,background,background,10,0,-5,3,9
+person/fake_010.png,person,person,person,10,0,-5,3,10
+dog/fake_011.png,dog,dog,dog,10,0,-5,3,11
