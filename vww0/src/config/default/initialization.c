@@ -46,6 +46,7 @@
 #include "configuration.h"
 #include "definitions.h"
 #include "device.h"
+#include "app.h"
 
 
 // ****************************************************************************
@@ -237,7 +238,9 @@ void SYS_Initialize ( void* data )
     CLOCK_Initialize();
 
 
-
+PM_REGS->PM_SLEEPCFG = (uint8_t)PM_SLEEPCFG_SLEEPMODE_STANDBY_Val;
+    while ((PM_REGS->PM_INTFLAG & PM_INTFLAG_SLEEPRDY_Msk) == 0U) { }
+    __WFI();
 
     SERCOM3_I2C_Initialize();
 
@@ -261,12 +264,14 @@ void SYS_Initialize ( void* data )
 
 
 
+#if USB_STREAM_ENABLED
     /* Initialize the USB device layer */
     sysObj.usbDevObject0 = USB_DEVICE_Initialize (USB_DEVICE_INDEX_0 , ( SYS_MODULE_INIT* ) & usbDevInitData);
 
 
-    /* Initialize USB Driver */ 
+    /* Initialize USB Driver */
     sysObj.drvUSBFSV1Object = DRV_USBFSV1_Initialize(DRV_USBFSV1_INDEX_0, (SYS_MODULE_INIT *) &drvUSBInit);
+#endif
 
 
     /* MISRAC 2012 deviation block end */

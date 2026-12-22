@@ -123,6 +123,15 @@
 #define OV_RESET_Get()               (((PORT_REGS->GROUP[0].PORT_IN >> 5U)) & 0x01U)
 #define OV_RESET_PIN                  PORT_PIN_PA05
 
+/*** Macros for OV_PWDN pin ***/
+#define OV_PWDN_Set()               (PORT_REGS->GROUP[2].PORT_OUTSET = ((uint32_t)1U << 7U))
+#define OV_PWDN_Clear()             (PORT_REGS->GROUP[2].PORT_OUTCLR = ((uint32_t)1U << 7U))
+#define OV_PWDN_Toggle()            (PORT_REGS->GROUP[2].PORT_OUTTGL = ((uint32_t)1U << 7U))
+#define OV_PWDN_OutputEnable()      (PORT_REGS->GROUP[2].PORT_DIRSET = ((uint32_t)1U << 7U))
+#define OV_PWDN_InputEnable()       (PORT_REGS->GROUP[2].PORT_DIRCLR = ((uint32_t)1U << 7U))
+#define OV_PWDN_Get()               (((PORT_REGS->GROUP[2].PORT_IN >> 7U)) & 0x01U)
+#define OV_PWDN_PIN                  PORT_PIN_PC07
+
 /*** Macros for HSYNC pin ***/
 #define HSYNC_Get()               (((PORT_REGS->GROUP[1].PORT_IN >> 14U)) & 0x01U)
 #define HSYNC_PIN                  PORT_PIN_PB14

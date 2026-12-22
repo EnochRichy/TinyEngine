@@ -39,6 +39,9 @@ bool cam_hal_i2c_write(uint8_t reg_addr, uint8_t reg_value)
 void cam_hal_reset_assert(void)   { OV_RESET_Clear(); }
 void cam_hal_reset_deassert(void) { OV_RESET_Set();   }
 
+void cam_hal_powerdown_enter(void) { OV_PWDN_Set();   }
+void cam_hal_powerdown_exit(void)  { OV_PWDN_Clear(); }
+
 void cam_hal_delay_ms(uint32_t ms)
 {
     /* ~5 cycles per inner iter on Cortex-M4; approximate is fine for

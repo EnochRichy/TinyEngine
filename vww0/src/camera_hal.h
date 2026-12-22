@@ -25,6 +25,9 @@ bool cam_hal_i2c_write(uint8_t reg_addr, uint8_t reg_value);
 void cam_hal_reset_assert(void);
 void cam_hal_reset_deassert(void);
 
+void cam_hal_powerdown_enter(void);
+void cam_hal_powerdown_exit(void);
+
 void cam_hal_delay_ms(uint32_t ms);
 
 /* MCLK must be running before any I2C to the sensor — OV7670's state

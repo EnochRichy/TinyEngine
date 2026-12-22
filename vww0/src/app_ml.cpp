@@ -133,3 +133,11 @@ uint8_t APP_ML_GetInferenceCount(void)
 {
     return s_inference_count;
 }
+
+void APP_ML_RunInference(void)
+{
+    if (!s_initialized) return;
+    const uint8_t *frame = camera_capture_get_frame();
+    run_person_classification(frame);
+    camera_capture_release_frame();
+}

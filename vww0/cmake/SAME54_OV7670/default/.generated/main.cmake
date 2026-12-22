@@ -45,15 +45,15 @@ endif()
 
 
 # Main target for this project
-add_executable(SAME54_OV7670_default_image_wav9Qc_7 ${SAME54_OV7670_default_library_list})
+add_executable(SAME54_OV7670_default_image_0u2WUa5c ${SAME54_OV7670_default_library_list})
 
-set_target_properties(SAME54_OV7670_default_image_wav9Qc_7 PROPERTIES
+set_target_properties(SAME54_OV7670_default_image_0u2WUa5c PROPERTIES
     OUTPUT_NAME "default"
     SUFFIX ".elf"
     RUNTIME_OUTPUT_DIRECTORY "${SAME54_OV7670_default_output_dir}")
-target_link_libraries(SAME54_OV7670_default_image_wav9Qc_7 PRIVATE ${SAME54_OV7670_default_default_XC32_FILE_TYPE_link})
+target_link_libraries(SAME54_OV7670_default_image_0u2WUa5c PRIVATE ${SAME54_OV7670_default_default_XC32_FILE_TYPE_link})
 # Add the link options from the rule file.
-SAME54_OV7670_default_link_rule( SAME54_OV7670_default_image_wav9Qc_7)
+SAME54_OV7670_default_link_rule( SAME54_OV7670_default_image_0u2WUa5c)
 
 # Add bin2hex target for converting built file to a .hex file.
 string(REGEX REPLACE [.]elf$ .hex SAME54_OV7670_default_image_name_hex ${SAME54_OV7670_default_image_name})
@@ -61,7 +61,7 @@ add_custom_target(SAME54_OV7670_default_Bin2Hex ALL
     COMMAND ${MP_BIN2HEX} \"${SAME54_OV7670_default_output_dir}/${SAME54_OV7670_default_image_name}\"
     BYPRODUCTS ${SAME54_OV7670_default_output_dir}/${SAME54_OV7670_default_image_name_hex}
     COMMENT "Convert built file to .hex")
-add_dependencies(SAME54_OV7670_default_Bin2Hex SAME54_OV7670_default_image_wav9Qc_7)
+add_dependencies(SAME54_OV7670_default_Bin2Hex SAME54_OV7670_default_image_0u2WUa5c)
 
 
 

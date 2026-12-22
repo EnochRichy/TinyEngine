@@ -48,7 +48,8 @@ set(SAME54_OV7670_default_default_XC32_FILE_TYPE_compile
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../src/config/default/usb_device_init_data.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../src/img_preprocess.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../src/main.c"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../../src/ov7670.c")
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../src/ov7670.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../src/power_mgmt.c")
 set_source_files_properties(${SAME54_OV7670_default_default_XC32_FILE_TYPE_compile} PROPERTIES LANGUAGE C)
 set(SAME54_OV7670_default_default_XC32_FILE_TYPE_compile_cpp "${CMAKE_CURRENT_SOURCE_DIR}/../../../src/app_ml.cpp")
 set_source_files_properties(${SAME54_OV7670_default_default_XC32_FILE_TYPE_compile_cpp} PROPERTIES LANGUAGE CXX)
