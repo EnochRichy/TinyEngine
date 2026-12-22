@@ -16,6 +16,7 @@ Steps
 import argparse
 import json
 import os
+import sys
 
 import numpy as np
 import tensorflow as tf
@@ -24,6 +25,10 @@ import torch
 from mcunet.tinynas.nn.networks import ProxylessNASNets
 from mcunet.tinynas.tf_codebase.generate_tflite import generate_tflite_with_weight
 from train import CLASSES, eval_transform, load_split
+
+# TF 1.15 runs `toco_from_protos` from PATH. Use the wrapper in tools/ with this same Python.
+os.environ["TOCO_PYTHON"] = sys.executable
+os.environ["PATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools") + os.pathsep + os.environ["PATH"]
 
 
 def confusion_stats(y, pred, k):

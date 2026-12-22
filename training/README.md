@@ -3,7 +3,12 @@
 Fine-tunes `mcunet-vww0` (64x64, 0.37M params) from 2 classes to 3 and deploys it with TinyEngine.
 Environment setup and the problems found while setting it up are in [ENV_SETUP.md](ENV_SETUP.md).
 
+The datasets and Python environments are not in this repo. The paths below are the ones on the
+original PC; change them to match yours. Run everything from the `training/` folder in Git Bash.
+
 ```bash
+REPO="D:/TinyEngine_unified"
+export PYTHONPATH="$REPO/tinysrc/mcunet"                      # mcunet from this repo
 A="D:/Edge AI/TinyEngine/.venv/Scripts/python.exe"          # env A: py3.12
 B="D:/Edge AI/TinyEngine/.venv-tf115/Scripts/python.exe"    # env B: py3.7 + TF1.15
 COCO="D:/Edge AI/datasets/coco2017"; DS="D:/Edge AI/datasets/vww3_96"
@@ -16,11 +21,11 @@ COCO="D:/Edge AI/datasets/coco2017"; DS="D:/Edge AI/datasets/vww3_96"
 # 2. train (CPU ~300 img/s; uses CUDA automatically if present)
 "$A" train.py --data "$DS" --out runs/vww0_3cls
 
-# 3. int8 TFLite export + fp32-vs-int8 check (multiclass/tools must be first on PATH)
-PATH="/d/Edge AI/TinyEngine/multiclass/tools:$PATH" "$B" export_tflite.py --ckpt runs/vww0_3cls/best.pth --data "$DS"
+# 3. int8 TFLite export + fp32-vs-int8 check
+"$B" export_tflite.py --ckpt runs/vww0_3cls/best.pth --data "$DS"
 
 # 4. TinyEngine C code (with the bias-overflow fix) + labels + test vectors
-PYTHONPATH="D:/Edge AI/TinyEngine/tinyengine" "$A" codegen.py --tflite runs/vww0_3cls/best_int8.tflite
+PYTHONPATH="$REPO/tinysrc" "$A" codegen.py --tflite runs/vww0_3cls/best_int8.tflite
 ```
 
 ## Outputs, in `runs/<name>/`
